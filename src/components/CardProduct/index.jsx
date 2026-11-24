@@ -2,8 +2,11 @@ import PropTypes from "prop-types";
 
 import { Container, CardImage } from "./styles";
 import { CardButton } from "../CardButton";
+import { useCartContext } from "../../contexts/CartContext";
 
 export function CardProduct({ product }) {
+     const { addToCart } = useCartContext();
+
      return (
           <Container>
                {product.url && (
@@ -24,7 +27,8 @@ export function CardProduct({ product }) {
 
                <CardButton
                     onClick={() => {
-                         alert(`${product.name} selecionado!`);
+                         addToCart(product);
+                         alert(`${product.name} adicionado ao carrinho!`);
                     }}
                />
           </Container>
