@@ -7,6 +7,7 @@ import * as yup from 'yup';
 import Logo from '../../assets/logo.svg';
 import { Button } from '../../components/Button';
 import api from '../../services/api';
+import { useUser } from '../../contexts/UserContext';
 
 import {
      Container,
@@ -20,6 +21,8 @@ import {
 
 export function Login() {
      const navigate = useNavigate();
+     const { putUserData } = useUser();
+     
      const schema = yup
           .object({
                email: yup
@@ -42,7 +45,8 @@ export function Login() {
           resolver: yupResolver(schema),
      });
 
-     const onSubmit = async (data) => {
+    const onSubmit = async (data) => {
+     try {
           const response = await toast.promise(
                api.post('/sessions', {
                     email: data.email,
@@ -50,21 +54,24 @@ export function Login() {
                }),
                {
                     pending: 'Verificando seus dados...',
-                    success: {
-                         render() {
-                              setTimeout(() => {
-                                   navigate('/');
-                              }, 2000);
-                              return 'Seja Bem-vindo (a) 👌';
-                         },
-                         error: 'Email ou Senha Incorretos 🤯',
-                    }
+                    success: 'Seja bem-vindo(a) 👌',
+                    error: 'E-mail ou senha incorretos 🤯',
                }
           );
 
-          console.log(response);
-     };
+          putUserData(response.data);
 
+          setTimeout(() => {
+               navigate('/home');
+          }, 2000);
+
+     } catch (error) {
+          console.error(
+               'Erro ao realizar login:',
+               error.response?.status || error.message
+          );
+     }
+};
 
      return (
           <Container>
