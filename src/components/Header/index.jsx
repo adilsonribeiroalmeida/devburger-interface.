@@ -27,6 +27,9 @@ export function Header() {
                <Content>
                     <Navigation>
                          <NavLink to="/home">Home</NavLink>
+
+                         <hr aria-hidden="true" />
+
                          <NavLink to="/menu">Cardápio</NavLink>
                     </Navigation>
 

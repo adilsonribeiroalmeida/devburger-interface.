@@ -20,13 +20,29 @@ export const Content = styled.div`
 export const Navigation = styled.nav`
      display: flex;
      align-items: center;
-     gap: 30px;
+     gap: 20px;
+
+     hr {
+          height: 24px;
+          width: 1px;
+          border: none;
+          background-color: #625e5e;
+          margin: 0;
+     }
 
      a {
           color: #ffffff;
           text-decoration: none;
-          font-size: 16px;
+          font-size: 14px;
           font-weight: 500;
+          padding-bottom: 5px;
+          border-bottom: 1px solid transparent;
+          transition: color 200ms;
+
+          &.active {
+               color: #9758a6;
+               border-bottom: 1px solid #9758a6;
+          }
 
           &:hover {
                color: #9758a6;
