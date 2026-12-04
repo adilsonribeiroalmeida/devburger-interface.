@@ -97,8 +97,16 @@ export const Cart = styled.div`
      display: flex;
      align-items: center;
      gap: 10px;
+     color: #ffffff;
+     text-decoration: none;
+     cursor: pointer;
+     transition: color 200ms;
 
      span {
           font-size: 14px;
+     }
+
+     &:hover {
+          color: #9758a6;
      }
 `;

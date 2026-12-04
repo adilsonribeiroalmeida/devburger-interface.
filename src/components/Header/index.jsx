@@ -50,7 +50,7 @@ export function Header() {
                               </ProfileText>
                          </Profile>
 
-                         <Cart>
+                         <Cart as={NavLink} to="/carrinho">
                               <ShoppingCart size={24} />
                               <span>Carrinho</span>
                          </Cart>
