@@ -3,6 +3,7 @@ import { useState } from "react";
 export function useCart() {
      const [cart, setCart] = useState([]);
 
+     // Adicionar produto ao carrinho
      function addToCart(product) {
           setCart((currentCart) => {
                const existingProduct = currentCart.find(
@@ -21,5 +22,48 @@ export function useCart() {
           });
      }
 
-     return { cart, addToCart };
+     // Limpar carrinho
+     function clearCart() {
+          setCart([]);
+     }
+
+     // Excluir produto
+     function deleteProduct(productId) {
+          setCart((currentCart) =>
+               currentCart.filter((item) => item.id !== productId)
+          );
+     }
+
+     // Aumentar quantidade
+     function increaseProduct(productId) {
+          setCart((currentCart) =>
+               currentCart.map((item) =>
+                    item.id === productId
+                         ? { ...item, quantity: item.quantity + 1 }
+                         : item
+               )
+          );
+     }
+
+     // Diminuir quantidade
+     function decreaseProduct(productId) {
+          setCart((currentCart) =>
+               currentCart
+                    .map((item) =>
+                         item.id === productId
+                              ? { ...item, quantity: item.quantity - 1 }
+                              : item
+                    )
+                    .filter((item) => item.quantity > 0)
+          );
+     }
+
+     return {
+          cart,
+          addToCart,
+          clearCart,
+          deleteProduct,
+          increaseProduct,
+          decreaseProduct,
+     };
 }
