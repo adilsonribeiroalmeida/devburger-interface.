@@ -1,7 +1,32 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export function useCart() {
-     const [cart, setCart] = useState([]);
+     const [cart, setCart] = useState(() => {
+          try {
+               const savedCart = localStorage.getItem(
+                    "devburger:cartInfo"
+               );
+
+               const products = savedCart
+                    ? JSON.parse(savedCart)
+                    : [];
+
+               return Array.isArray(products) ? products : [];
+          } catch {
+               return [];
+          }
+     });
+     // Salvar carrinho no LocalStorage
+     useEffect(() => {
+          try {
+               localStorage.setItem(
+                    "devburger:cartInfo",
+                    JSON.stringify(cart)
+               );
+          } catch (error) {
+               console.error("Erro ao salvar o carrinho:", error);
+          }
+     }, [cart]);
 
      // Adicionar produto ao carrinho
      function addToCart(product) {
