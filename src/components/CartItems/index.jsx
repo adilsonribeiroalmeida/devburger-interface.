@@ -1,9 +1,18 @@
+import { TrashIcon } from '@phosphor-icons/react';
 import { Table } from '../Table';
 import { useCartContext } from '../../contexts/CartContext';
-import { QuantityContainer, QuantityButton } from './styles';
+
+import {
+  QuantityContainer,
+  QuantityButton,
+  ProductTotalPrice,
+  EmptyCart,
+  TrashButton,
+} from './styles';
 
 export function CartItems () {
-  const { cart, increaseProduct, decreaseProduct } = useCartContext();
+  const { cart, increaseProduct, decreaseProduct, deleteProduct } =
+    useCartContext();
 
   return (
     <Table.Root>
@@ -14,6 +23,7 @@ export function CartItems () {
           <Table.Th>Preço</Table.Th>
           <Table.Th>Quantidade</Table.Th>
           <Table.Th>Total</Table.Th>
+          <Table.Th aria-label='Excluir produto' />
         </Table.Tr>
       </Table.Header>
 
@@ -27,6 +37,7 @@ export function CartItems () {
 
               <Table.Td>{product.name}</Table.Td>
 
+              {/* Preço unitário */}
               <Table.Td>
                 {Number(product.price).toLocaleString('pt-BR', {
                   style: 'currency',
@@ -34,6 +45,7 @@ export function CartItems () {
                 })}
               </Table.Td>
 
+              {/* Controle de quantidade */}
               <Table.Td>
                 <QuantityContainer>
                   <QuantityButton
@@ -56,17 +68,33 @@ export function CartItems () {
                 </QuantityContainer>
               </Table.Td>
 
+              {/* Valor total do produto */}
               <Table.Td>
-                {(product.price * product.quantity).toLocaleString('pt-BR', {
-                  style: 'currency',
-                  currency: 'BRL',
-                })}
+                <ProductTotalPrice>
+                  {(product.price * product.quantity).toLocaleString('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL',
+                  })}
+                </ProductTotalPrice>
+              </Table.Td>
+
+              {/* Excluir produto */}
+              <Table.Td>
+                <TrashButton
+                  type='button'
+                  onClick={() => deleteProduct(product.id)}
+                  aria-label={`Excluir ${product.name}`}
+                >
+                  <TrashIcon size={20} weight='fill' />
+                </TrashButton>
               </Table.Td>
             </Table.Tr>
           ))
         ) : (
           <Table.Tr>
-            <Table.Td colSpan={5}>Carrinho vazio</Table.Td>
+            <Table.Td colSpan={6}>
+              <EmptyCart>Carrinho vazio</EmptyCart>
+            </Table.Td>
           </Table.Tr>
         )}
       </Table.Body>

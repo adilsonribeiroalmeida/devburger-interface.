@@ -32,3 +32,32 @@ export const QuantityButton = styled.button`
           opacity: 0.7;
      }
 `;
+export const ProductTotalPrice = styled.p`
+     font-weight: bold;
+`;
+
+export const EmptyCart = styled.p`
+     font-size: 20px;
+     text-align: center;
+     font-weight: bold;
+     padding: 30px 0;
+`;
+export const TrashButton = styled.button`
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     background: transparent;
+     border: none;
+     color: #9e1c00;
+     cursor: pointer;
+     padding: 5px;
+     transition: opacity 0.2s;
+
+     &:hover {
+          opacity: 0.7;
+     }
+
+     &:active {
+          transform: scale(0.95);
+     }
+`;
