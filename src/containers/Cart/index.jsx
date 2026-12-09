@@ -1,20 +1,20 @@
-import Logo from "../../assets/Logo.svg";
+import Logo from '../../assets/Logo.svg';
+import { CartItems } from '../../components';
+import { Container, Banner, Title, Content } from './styles';
 
-import { Container, Banner, Title, Content } from "./styles";
+export function Cart () {
+  return (
+    <Container>
+      <Banner>
+        <img src={Logo} alt='Logo DevBurger' />
+      </Banner>
 
-export function Cart() {
-     return (
-          <Container>
-               <Banner>
-                    <img src={Logo} alt="Logo DevBurger" />
-               </Banner>
+      <Title>Checkout - Pedido</Title>
 
-               <Title>Checkout - Pedido</Title>
-
-               <Content>
-                    {/* <CartItems /> */}
-                    {/* <CartResume /> */}
-               </Content>
-          </Container>
-     );
+      <Content>
+        <CartItems />
+        {/* <CartResume /> */}
+      </Content>
+    </Container>
+  );
 }
